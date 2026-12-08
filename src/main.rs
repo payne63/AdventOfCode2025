@@ -1,18 +1,20 @@
 use crate::base::{ResolveDay, get_file_path};
-use crate::day1::Day1;
-use crate::day2::Day2;
-use crate::day3::Day3;
-use crate::day4::Day4;
+// use crate::day1::Day1;
+// use crate::day2::Day2;
+// use crate::day3::Day3;
+// use crate::day4::Day4;
 use crate::day5::Day5;
+use crate::day6::Day6;
 use std::io::Error;
-use std::result;
+// use std::result;
 
 mod base;
-mod day1;
-mod day2;
-mod day3;
-mod day4;
+// mod day1;
+// mod day2;
+// mod day3;
+// mod day4;
 mod day5;
+mod day6;
 
 fn main() {
     match resolve_day(){
@@ -59,16 +61,26 @@ fn resolve_day() -> Result<(), Error> {
     //     Ok(result) => println!("le resultat Day3 part2 est {result}"),
     //     Err(error) => println!("erreur -> {error}"),
     // }
-    let day5 = Day5{};
-    // match day5.resolve_part1(&get_file_path("Day5", N)?) {
+    // let day5 = Day5{};
+    // match day5.resolve_part1(&get_file_path("Day5", None)?) {
     //     Ok(result) => println!("le resultat Day5 part1 est {result}"),
     //     Err(error) => println!("erreur -> {error}"),
     // }
     
-    match day5.resolve_part2(&get_file_path("Day5", None)?) {
-        Ok(result) => println!("le resultat Day5 part2 est {result}"),
+    // match day5.resolve_part2(&get_file_path("Day5", Some(true))?) {
+    //     Ok(result) => println!("le resultat Day5 part2 est {result}"),
+    //     Err(error) => println!("erreur -> {error}"),
+    // }
+
+    let day6 = Day6{};
+    // match day6.resolve_part1(&get_file_path("Day6", None)?) {
+    //     Ok(result) => println!("le resultat Day6 part1 est {result}"),
+    //     Err(error) => println!("erreur -> {error}"),
+    // }
+    
+    match day6.resolve_part2(&get_file_path("Day6", Some(true))?) {
+        Ok(result) => println!("le resultat Day6 part2 est {result}"),
         Err(error) => println!("erreur -> {error}"),
     }
-    
     Ok(())
 }

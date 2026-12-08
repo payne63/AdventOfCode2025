@@ -4,6 +4,7 @@ use crate::base::{ResolveDay, get_lines_from_file};
 
 pub struct Day5 {}
 
+#[derive(Debug, Clone, Copy)]
 struct Range {
     from: usize,
     to: usize,
@@ -14,6 +15,24 @@ impl Range {
     }
     fn get_vec(&self) -> Vec<usize> {
         (self.from..=self.to).collect()
+    }
+    fn overlap(&self, range: Range) -> Option<Range> {
+        if self.is_inside(range.from) {
+            if !self.is_inside(range.to) {
+                return Some(Range {
+                    from: self.from,
+                    to: range.to,
+                });
+            }
+        } else if self.is_inside(range.to) {
+            if !self.is_inside(range.from) {
+                return Some(Range {
+                    from: range.from,
+                    to: self.from,
+                });
+            }
+        }
+        None
     }
 }
 
@@ -64,24 +83,34 @@ impl ResolveDay for Day5 {
     fn resolve_part2(&self, file_name: &String) -> Result<String, std::io::Error> {
         let lines = get_lines_from_file(file_name)?;
         let mut ranges: Vec<Range> = Vec::new();
+        let mut new_ranges: Vec<Range> = Vec::new();
         for line in lines {
             if line == "" {
                 break;
             }
-            match line.parse() {
-                Ok(range) => ranges.push(range),
+            match line.parse::<Range>() {
+                Ok(range) => {
+                    if ranges.is_empty() {
+                        ranges.push(range);
+                        continue;
+                    }
+
+                    for r in ranges.drain(..) {
+                        match r.overlap(range) {
+                            Some(range) => new_ranges.push(range),
+                            None => {
+                                new_ranges.push(r);
+                                new_ranges.push(range);
+                            }
+                        }
+                    }
+                    ranges.append(&mut new_ranges);
+                }
                 Err(e) => panic!("impossible de parser {} avec erreur {}", line, e),
             }
         }
-        let mut sum_of_range = Vec::new();
-        for range in ranges{
-            sum_of_range.extend(range.get_vec());
-        }
-        panic!("attttttttttttttttt");
-        sum_of_range.sort();
-        sum_of_range.dedup();
-        println!("{:?}",sum_of_range);
-        
-        Ok(sum_of_range.len().to_string())
+        println!("{:#?}", ranges);
+
+        Ok(ranges.len().to_string())
     }
 }
