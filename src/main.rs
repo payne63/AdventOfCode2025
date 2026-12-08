@@ -78,7 +78,7 @@ fn resolve_day() -> Result<(), Error> {
     //     Err(error) => println!("erreur -> {error}"),
     // }
     
-    match day6.resolve_part2(&get_file_path("Day6", Some(true))?) {
+    match day6.resolve_part2(&get_file_path("Day6", None)?) {
         Ok(result) => println!("le resultat Day6 part2 est {result}"),
         Err(error) => println!("erreur -> {error}"),
     }
