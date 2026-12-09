@@ -40,7 +40,6 @@ impl ResolveDay for Day6 {
             };
             final_result += result_column?;
         }
-
         Ok(final_result.to_string())
     }
 
