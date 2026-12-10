@@ -6,7 +6,7 @@ impl ResolveDay for Day7 {
     fn resolve_part1(&self, file_name: &String) -> Result<String, std::io::Error> {
         let mut lines = get_lines_from_file(file_name)?;
         let mut i: usize = 0;
-        
+
         lines.retain(|_| {
             let keep = i % 2 == 0;
             i += 1;
@@ -24,20 +24,37 @@ impl ResolveDay for Day7 {
                 .collect::<Vec<(usize, char)>>();
             beams_pos.push(filter);
         }
-        for b in beams_pos.iter() {
-            println!("{:?}", b)
-        }
-        let moves: Vec<usize> = vec![3];
-        for beam_pos in beams_pos.iter() {
-            for (pos ,_) in beam_pos{
-                for m in moves.iter() {
-                    if m == pos{
-                        
+
+        let mut beams = vec![start[0].0];
+        let mut counter = 0;
+        for beam_pos in beams_pos.iter_mut() {
+            for b in beams.iter() {
+                match beam_pos.iter().any(|x| x.0 == *b) {
+                    true => {
+                        beam_pos.push((*b -1,'|'));
+                        beam_pos.push((*b +1,'|'));
+                        counter +=1;
                     }
+                    false => beam_pos.push((*b,'|')),
                 }
             }
+            beams.clear();
+            for bp in beam_pos.iter(){
+                if bp.1 =='|' {beams.push(bp.0);}
+            }
         }
-        Ok("tot".into())
+        for b in beams_pos.iter_mut() {
+            b.sort_by_key(|x| x.0);
+            b.dedup_by_key(|x| x.0);
+            for _ in 0..b[0].0{
+                print!(" ");
+            }
+            for d in b{
+                print!("{}", d.1)
+            }
+            println!("");
+        }
+        Ok(counter.to_string())
     }
 
     fn resolve_part2(&self, file_name: &String) -> Result<String, std::io::Error> {
